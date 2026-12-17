@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="嘉乐的 AI 产业研究工作台，连接产业地图、算力结构与可持续维护的知识笔记。">
+  <title>嘉乐 · AI 产业研究</title><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar"><a class="brand" href="#map"><span class="brand-mark">JG</span><span>嘉乐<span class="brand-sub">AI 产业研究</span></span></a>
+    <nav aria-label="主要导航"><a href="#map" data-view="map">产业地图</a><a href="#compute" data-view="compute">算力全景 3D</a><a href="#library" data-view="library">知识库</a></nav>
+    <button class="quiet" id="about-open">资料与方法</button>
+  </header>
+  <main>
+    <section class="intro"><div><p class="eyebrow">JIALE GU / INDUSTRY RESEARCH</p><h1 id="page-title">沿着算力，理解 AI 产业。</h1><p id="page-subtitle">从基础设施到应用，把公司、技术与研究问题放在同一张地图上。</p></div><div class="intro-meta"><span>研究底稿</span><strong>2026.12.17</strong><span>公开资料整理 · 持续更新</span></div></section>
+    <section class="toolbar" aria-label="检索与筛选">
+      <label class="search"><span>检索</span><input id="search" type="search" placeholder="公司、概念或关键词，例如 HBM" autocomplete="off"><kbd>/</kbd></label>
+      <label class="select-label">环节<select id="layer-filter"><option value="">全部环节</option></select></label>
+      <label class="select-label">市场<select id="market-filter"><option value="">全部市场</option><option>A股</option><option>美股</option><option>港股</option><option>其他</option><option>未上市</option></select></label>
+      <button id="saved-filter" aria-pressed="false" class="quiet">只看收藏</button>
+    </section>
+    <section id="map-view" class="view"><div class="section-bar"><h2>产业传导路径</h2><p id="map-count"></p></div><div class="map-scroll"><div class="chain" id="chain"></div></div><p class="footnote">按业务环节组织研究入口。相邻环节表示产业逻辑，具体客户与供应商关系需逐项核实。</p></section>
+    <section id="compute-view" class="view" hidden>
+      <div class="section-bar"><h2>从机房到计算托盘</h2><p>通用结构示意 · 非工程尺寸或物料清单</p></div>
+      <div class="compute-layout"><div class="scene-shell"><div class="scene-tools"><button id="scene-reset">复位视角</button><button id="scene-auto" aria-pressed="false">自动旋转</button><button id="scene-explode" aria-pressed="false">拆解结构</button></div>
+        <div id="scene" tabindex="0" role="group" aria-label="可旋转的算力机架三维示意。方向键旋转，加减键缩放，选择下方部件查看说明。"><div class="scene-world" id="scene-world"><div class="scene-floor"></div><div id="scene-parts"></div></div></div>
+        <div class="scene-caption"><span>拖动旋转 · 滚轮缩放 · 方向键调整</span><label>缩放<input id="scene-zoom" aria-label="场景缩放" type="range" min="65" max="145" value="100"></label></div>
+      </div><aside class="parts-panel"><h3>选择部件</h3><div id="part-list"></div><div id="part-info" aria-live="polite"></div></aside></div>
+      <div class="compute-reading"><h3>把工程结构转成研究问题</h3><div><p><strong>需求</strong>训练与推理的增长，怎样改变芯片、内存与网络需求？</p><p><strong>供给</strong>封装、供电、冷却中，哪一个条件决定交付节奏？</p><p><strong>兑现</strong>使用量、收入、折旧与现金流，能否互相解释？</p></div></div>
+    </section>
+    <section id="library-view" class="view" hidden><div class="library-tools"><div id="kind-tabs" role="group" aria-label="知识类型"></div><div class="workspace-actions"><button id="custom-open">新增条目</button><button id="export-workspace">导出笔记</button><label class="file-button">导入笔记<input type="file" id="import-workspace" accept="application/json,.json"></label></div></div><div class="section-bar"><h2 id="library-count">知识条目</h2><span>点击条目查看来源、关联知识与笔记</span></div><div id="library-grid" class="library-grid"></div></section>
+    <div id="empty-state" hidden><h3>没有匹配条目</h3><p>换一个关键词，或清除筛选后继续浏览。</p><button id="clear-filters">清除筛选</button></div>
+  </main>
+  <footer><span>嘉乐 · AI 产业研究</span><span>公开资料与研究笔记 · <button class="text-button" id="sources-open">来源与整理说明</button></span><a href="https://github.com/ryojbcjgfcbnj-cpu/finance-eval-portfolio/tree/main/ai-industry-workbench" target="_blank" rel="noopener noreferrer">GitHub</a></footer>
+  <dialog id="detail"><div class="dialog-header"><span id="detail-kind"></span><button data-close="detail" aria-label="关闭条目">关闭</button></div><div id="detail-body"></div></dialog>
+  <dialog id="about"><div class="dialog-header"><h2>资料与方法</h2><button data-close="about">关闭</button></div><p>这是嘉乐的 AI 产业研究工作区。初始条目根据公开原始资料整理，研究问题为分析提示。个人观点可在条目笔记中继续补充。</p><p>三维场景用于解释通用部件，形状、尺寸和数量均为示意。产业分组和关联链接属于整理结构，使用前应回查实际产品、合同与披露。</p><h3>模块参考</h3><p id="reference"></p><h3>事实来源</h3><ul id="source-list" class="source-list"></ul><p class="footnote">浏览器笔记保存在当前设备，导出 JSON 可以备份或交接。数据与链接核对日期为 2026-12-17。资料会变更，后续使用请核查原文和时间。内容用于研究学习。</p></dialog>
+  <dialog id="custom-dialog"><form id="custom-form"><div class="dialog-header"><h2>新增研究条目</h2><button type="button" data-close="custom-dialog">关闭</button></div><label>名称<input name="name" required maxlength="120"></label><div class="form-row"><label>类型<select name="kind" id="custom-kind"></select></label><label>产业环节<select name="layer" id="custom-layer"></select></label></div><label>内容<textarea name="summary" required maxlength="20000" rows="6"></textarea></label><label>来源链接<input name="sourceURL" type="url" required placeholder="https://"></label><p class="footnote">保存到当前浏览器。随笔记导出后可迁移到其他设备。</p><button type="submit" class="primary">保存条目</button></form></dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="data.js"></script><script src="core.js"></script><script src="scene.js"></script><script src="app.js"></script>
+</body></html>

@@ -30,3 +30,7 @@ The public examples are synthetic. This repository demonstrates engineering beha
 ## China ETF Risk Lab
 
 A reproducible volatility forecasting and portfolio risk study using historical China ETF data, with a custom QLIKE solver and walk-forward evaluation. [Read the study](china-etf-risk-lab/README.md).
+
+## AI Industry Research Workbench
+
+[嘉乐 · AI 产业研究工作台](ai-industry-workbench/README.md) connects an independently implemented industry map, interactive CSS 3D compute schematic, and a sourced knowledge library. It includes local research notes and JSON import/export. Open `ai-industry-workbench/index.html` locally. Module inspiration and primary sources are documented in the project.
