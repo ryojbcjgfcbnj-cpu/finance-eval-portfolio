@@ -114,7 +114,7 @@
     ['hu', 'Edward J. Hu', 'lora', 'LoRA 原论文作者之一。', 'tooling', ['lora']],
     ['fedus', 'William Fedus', 'moe', 'Switch Transformers 原论文作者之一。', 'platform', ['moe']]
   ].forEach(([id, name, source, summary, layer, related]) => add(id, 'person', name, layer, summary, source, [], ['以原论文的署名与贡献说明作为研究入口。'], related));
-  root.INDUSTRY_DATA = { schemaVersion: 1, title: '嘉乐 · AI 产业研究', updated: '2026-12-17', layers, sources, records,
+  root.INDUSTRY_DATA = { schemaVersion: 1, title: 'AI 产业链', updated: '2026-12-17', layers, sources, records,
     reference: { title: 'AIChainMap · 模块构想参考', url: 'https://aichainmap.com/atlas', note: '产业地图、3D 展示与知识检索的产品构想参考。本站界面、结构示意和条目说明重新实现；条目事实引用公开原始资料。' } };
   if (typeof module !== 'undefined') module.exports = root.INDUSTRY_DATA;
 })(typeof window !== 'undefined' ? window : globalThis);

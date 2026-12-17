@@ -240,7 +240,7 @@ select {
   padding:.9rem;
 }
 .chain-heading {
-  min-height:145px;
+  min-height:80px;
 }
 .chain-heading .short {
   font-family:monospace;
@@ -824,3 +824,6 @@ textarea {
 .scene-world {
   top:45%;
 }
+
+.intro { padding: 1.6rem 0; }
+.intro h1 { font-size: 1.6rem; margin: 0; }

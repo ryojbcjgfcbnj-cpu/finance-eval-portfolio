@@ -49,13 +49,13 @@
       const matching = companies.filter(r => r.layer === layer.id);
       if ((filters.query || filters.market || savedOnly) && !matching.length) continue;
       const col = element('section', undefined, 'chain-column'); col.style.setProperty('--accent', layer.color);
-      const heading = element('div', undefined, 'chain-heading'); heading.append(element('span', layer.short, 'short'), element('h3', layer.name), element('p', layer.question)); col.append(heading);
+      const heading = element('div', undefined, 'chain-heading'); heading.append(element('span', layer.short, 'short'), element('h3', layer.name)); col.append(heading);
       matching.forEach(r => col.append(card(r, true)));
       const metrics = element('div', undefined, 'layer-metrics'); layer.metrics.forEach(m => metrics.append(element('span', m))); col.append(metrics);
-      const button = element('button', '查看环节知识', 'layer-link'); button.onclick = () => { $('layer-filter').value = layer.id; kind = ''; location.hash = 'library'; render(); }; col.append(button);
+      const button = element('button', '查看条目', 'layer-link'); button.onclick = () => { $('layer-filter').value = layer.id; kind = ''; location.hash = 'library'; render(); }; col.append(button);
       $('chain').append(col);
     }
-    $('map-count').textContent = `${companies.length} 家公司 / ${data.layers.length} 个研究环节`;
+    $('map-count').textContent = `${companies.length} 家公司 / ${data.layers.length} 个环节`;
     $('empty-state').hidden = companies.length > 0;
   }
   function renderLibrary() {
@@ -73,8 +73,8 @@
   function render() {
     ['map', 'compute', 'library'].forEach(v => { $(`${v}-view`).hidden = view !== v; });
     document.querySelectorAll('[data-view]').forEach(a => { if (a.dataset.view === view) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
-    const texts = { map: ['沿着算力，理解 AI 产业。', '从基础设施到应用，把公司、技术与研究问题放在同一张地图上。'], compute: ['打开机架，观察算力的组成。', '旋转、拆解与逐层阅读，连接工程结构和产业研究。'], library: ['把资料，积累成自己的判断。', '检索原始来源，关联知识，并保留持续更新的研究笔记。'] };
-    [$('page-title').textContent, $('page-subtitle').textContent] = texts[view];
+    const titles = { map: '产业地图', compute: '算力全景 3D', library: '知识库' };
+    $('page-title').textContent = titles[view];
     $('market-filter').disabled = view === 'compute'; $('layer-filter').disabled = view === 'compute'; $('search').disabled = view === 'compute'; $('saved-filter').disabled = view === 'compute';
     document.querySelector('.toolbar').hidden = view === 'compute';
     $('saved-filter').setAttribute('aria-pressed', String(savedOnly)); $('empty-state').hidden = true;
@@ -97,9 +97,6 @@
       workspace.bookmarks = workspace.bookmarks.includes(id) ? workspace.bookmarks.filter(x => x !== id) : [...workspace.bookmarks, id];
       save(); render(); bookmark.textContent = workspace.bookmarks.includes(id) ? '已收藏 · 取消收藏' : '收藏条目'; bookmark.setAttribute('aria-pressed', String(workspace.bookmarks.includes(id)));
     }; body.append(bookmark);
-    if (record.questions.length) {
-      body.append(element('h3', '研究时关注')); const list = element('ul'); record.questions.forEach(q => list.append(element('li', q))); body.append(list);
-    }
     body.append(element('h3', '原始资料'));
     const list = element('ul', undefined, 'source-list');
     record.sources.forEach(id => {
@@ -110,8 +107,8 @@
       body.append(element('h3', '关联知识')); const links = element('div', undefined, 'related-links');
       record.related.forEach(id => { const r = records().find(x => x.id === id); if (!r) return; const b = element('button', r.name); b.onclick = () => showRecord(id); links.append(b); }); body.append(links);
     }
-    body.append(element('h3', '我的研究笔记'));
-    const label = element('label', '记录观点、依据、反方证据和后续跟踪项'); const textarea = element('textarea'); textarea.rows = 6; textarea.maxLength = 30000; textarea.id = 'research-note'; textarea.value = workspace.notes[id] || ''; label.append(textarea); body.append(label);
+    body.append(element('h3', '笔记'));
+    const label = element('label'); const textarea = element('textarea'); textarea.rows = 6; textarea.maxLength = 30000; textarea.id = 'research-note'; textarea.setAttribute('aria-label', '笔记'); textarea.value = workspace.notes[id] || ''; label.append(textarea); body.append(label);
     const status = element('p', '笔记保存在当前浏览器，可在知识库导出备份。'); status.id = 'note-status';
     textarea.oninput = () => {
       workspace.notes[id] = textarea.value;
@@ -142,7 +139,7 @@
   data.sources.forEach(s => { const li = element('li'); li.append(openLink(s.title, s.url), element('small', `核对日期 ${s.accessed}`)); $('source-list').append(li); });
   $('export-workspace').onclick = () => {
     const blob = new Blob([JSON.stringify({ ...workspace, exportedAt: new Date().toISOString() }, null, 2)], { type: 'application/json' });
-    const url = URL.createObjectURL(blob); const a = element('a'); a.href = url; a.download = 'jiale-ai-research-workspace.json'; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000); toast('笔记和自建条目已导出。');
+    const url = URL.createObjectURL(blob); const a = element('a'); a.href = url; a.download = 'ai-industry-workspace.json'; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000); toast('笔记和自建条目已导出。');
   };
   $('import-workspace').onchange = async e => {
     const file = e.target.files[0]; if (!file) return;

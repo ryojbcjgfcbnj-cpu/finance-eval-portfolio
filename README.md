@@ -33,4 +33,4 @@ A reproducible volatility forecasting and portfolio risk study using historical 
 
 ## AI Industry Research Workbench
 
-[嘉乐 · AI 产业研究工作台](ai-industry-workbench/README.md) connects an independently implemented industry map, interactive CSS 3D compute schematic, and a sourced knowledge library. It includes local research notes and JSON import/export. Open `ai-industry-workbench/index.html` locally. Module inspiration and primary sources are documented in the project.
+[AI 产业链](ai-industry-workbench/README.md) connects an independently implemented industry map, interactive CSS 3D compute schematic, and a sourced knowledge library. It includes local research notes and JSON import/export. Open `ai-industry-workbench/index.html` locally. Module inspiration and primary sources are documented in the project.
